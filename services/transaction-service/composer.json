@@ -1,0 +1,23 @@
+{
+  "name": "corebank/transaction-service",
+  "description": "Transaction microservice for Core Banking platform.",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "corebank/shared-kernel": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "CoreBank\\Transaction\\": "src/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../shared"
+    }
+  ]
+}
+

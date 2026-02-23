@@ -1,0 +1,374 @@
+<!-- Profile Page -->
+<div class="profile-page">
+    <div class="page-header">
+        <div>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account settings</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="showActivityLog()">
+                <i class="fas fa-history"></i> Activity Log
+            </button>
+        </div>
+    </div>
+    
+    <div class="content-row">
+        <!-- Personal Information -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Personal Information</h2>
+                <button class="btn btn-sm btn-outline" onclick="toggleEditProfile()">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+            <div class="card-body">
+                <form id="profile-form" class="profile-form">
+                    <div class="profile-avatar">
+                        <div class="avatar-container">
+                            <img id="profile-avatar" src="" alt="Profile Picture" onerror="this.src='/images/default-avatar.png'">
+                            <div class="avatar-overlay" id="avatar-overlay">
+                                <i class="fas fa-camera"></i>
+                                <span>Change Photo</span>
+                            </div>
+                            <input type="file" id="avatar-upload" class="hidden" accept="image/*">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" id="first-name" name="first_name" class="form-control" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" id="last-name" name="last_name" class="form-control" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" readonly>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" id="date-of-birth" name="date_of_birth" class="form-control" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select id="gender" name="gender" class="form-control" disabled>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nationality</label>
+                            <select id="nationality" name="nationality" class="form-control" disabled>
+                                <option value="NG">Nigeria</option>
+                                <option value="GH">Ghana</option>
+                                <option value="KE">Kenya</option>
+                                <option value="ZA">South Africa</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="US">United States</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea id="address" name="address" class="form-control" rows="3" readonly></textarea>
+                    </div>
+                    
+                    <div class="form-actions hidden" id="profile-actions">
+                        <button type="button" class="btn btn-outline" onclick="cancelProfileEdit()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Account Information -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Account Information</h2>
+            </div>
+            <div class="card-body">
+                <div class="account-info-grid">
+                    <div class="info-item">
+                        <label>Customer ID</label>
+                        <span id="customer-id">CUST-000000</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Account Status</label>
+                        <span class="badge badge-success" id="account-status">Active</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Registration Date</label>
+                        <span id="registration-date">January 1, 2024</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Last Login</label>
+                        <span id="last-login">Just now</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Preferred Language</label>
+                        <span id="preferred-language">English</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Time Zone</label>
+                        <span id="time-zone">WAT (UTC+1)</span>
+                    </div>
+                </div>
+                
+                <div class="security-section">
+                    <h3>Security Information</h3>
+                    <div class="security-items">
+                        <div class="security-item">
+                            <div class="security-info">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Two-Factor Authentication</span>
+                            </div>
+                            <div class="security-status">
+                                <span class="status active">Active</span>
+                                <button class="btn btn-sm btn-outline" onclick="manage2FA()">
+                                    Manage
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Trusted Devices</span>
+                            </div>
+                            <div class="security-status">
+                                <span class="status">2 devices</span>
+                                <button class="btn btn-sm btn-outline" onclick="manageDevices()">
+                                    View
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <i class="fas fa-key"></i>
+                                <span>Password Last Changed</span>
+                            </div>
+                            <div class="security-status">
+                                <span class="status">30 days ago</span>
+                                <button class="btn btn-sm btn-outline" onclick="changePassword()">
+                                    Change
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- KYC Information -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">KYC Verification</h2>
+            <span class="badge badge-warning" id="kyc-status">Pending</span>
+        </div>
+        <div class="card-body">
+            <div class="kyc-progress">
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="step completed">
+                        <div class="step-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="step-label">ID Verification</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="step-label">Document Upload</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="step-label">Verification</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="kyc-documents">
+                <h3>Required Documents</h3>
+                <div class="documents-grid">
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="document-info">
+                            <h4>Valid ID Card</h4>
+                            <p>Government issued ID (Driver's license, National ID, or International Passport)</p>
+                            <span class="document-status badge badge-success">Uploaded</span>
+                        </div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="document-info">
+                            <h4>Passport Photo</h4>
+                            <p>Recent passport-sized photograph with white background</p>
+                            <span class="document-status badge badge-warning">Pending</span>
+                        </div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="document-info">
+                            <h4>Proof of Address</h4>
+                            <p>Utility bill or bank statement not older than 3 months</p>
+                            <span class="document-status badge badge-warning">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="showKYCModal()">
+                    <i class="fas fa-upload"></i> Upload Documents
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Preferences -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Preferences</h2>
+        </div>
+        <div class="card-body">
+            <div class="preferences-grid">
+                <div class="preference-section">
+                    <h3>Communication Preferences</h3>
+                    <div class="preference-options">
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Newsletter</h4>
+                                <p>Receive monthly newsletters and updates</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="newsletter" class="toggle-input" checked>
+                                <label for="newsletter" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Product Updates</h4>
+                                <p>Get notified about new products and features</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="product-updates" class="toggle-input" checked>
+                                <label for="product-updates" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Marketing Communications</h4>
+                                <p>Receive promotional offers and special deals</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="marketing" class="toggle-input">
+                                <label for="marketing" class="toggle-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preference-section">
+                    <h3>Privacy Settings</h3>
+                    <div class="preference-options">
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Profile Visibility</h4>
+                                <p>Make your profile visible to other users</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="profile-visibility" class="toggle-input">
+                                <label for="profile-visibility" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Data Sharing</h4>
+                                <p>Allow sharing of anonymized data for research</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="data-sharing" class="toggle-input">
+                                <label for="data-sharing" class="toggle-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preferences-actions">
+                <button class="btn btn-primary" onclick="savePreferences()">
+                    <i class="fas fa-save"></i> Save Preferences
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Danger Zone -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Danger Zone</h2>
+        </div>
+        <div class="card-body">
+            <div class="danger-zone">
+                <div class="danger-item">
+                    <div class="danger-info">
+                        <h4>Close Account</h4>
+                        <p>Permanently delete your account and all associated data</p>
+                    </div>
+                    <button class="btn btn-danger" onclick="showCloseAccountModal()">
+                        <i class="fas fa-trash-alt"></i> Close Account
+                    </button>
+                </div>
+                
+                <div class="danger-item">
+                    <div class="danger-info">
+                        <h4>Download Data</h4>
+                        <p>Download all your personal data and transaction history</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="downloadPersonalData()">
+                        <i class="fas fa-download"></i> Download Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

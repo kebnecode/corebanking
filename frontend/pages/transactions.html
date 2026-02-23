@@ -1,0 +1,266 @@
+<!-- Transactions Page -->
+<div class="transactions-page">
+    <div class="page-header">
+        <div>
+            <h1>Transaction History</h1>
+            <p>View and manage all your account transactions</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="exportTransactions()">
+                <i class="fas fa-file-export"></i> Export
+            </button>
+            <button class="btn btn-primary" onclick="showFilterModal()">
+                <i class="fas fa-filter"></i> Filter
+            </button>
+        </div>
+    </div>
+    
+    <!-- Transaction Statistics -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Transactions</div>
+                    <div class="stat-value" id="total-transactions">0</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Credits</div>
+                    <div class="stat-value" id="credit-total">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Debits</div>
+                    <div class="stat-value" id="debit-total">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-danger">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Transaction Filters -->
+    <div class="card">
+        <div class="card-body">
+            <div class="filters-container">
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label class="form-label">Account</label>
+                        <select id="account-filter" class="form-control">
+                            <option value="all">All Accounts</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Date Range</label>
+                        <select id="date-filter" class="form-control">
+                            <option value="today">Today</option>
+                            <option value="7days">Last 7 Days</option>
+                            <option value="30days" selected>Last 30 Days</option>
+                            <option value="90days">Last 90 Days</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select id="type-filter" class="form-control">
+                            <option value="all">All Types</option>
+                            <option value="credit">Credits</option>
+                            <option value="debit">Debits</option>
+                            <option value="transfer">Transfers</option>
+                            <option value="payment">Payments</option>
+                            <option value="withdrawal">Withdrawals</option>
+                            <option value="deposit">Deposits</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select id="status-filter" class="form-control">
+                            <option value="all">All Status</option>
+                            <option value="completed">Completed</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group search-group">
+                        <label class="form-label">Search</label>
+                        <div class="search-input">
+                            <input type="text" id="search-transactions" class="form-control" placeholder="Search transactions...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                    <button class="btn btn-outline" onclick="resetFilters()">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Transactions Table -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Transaction List</h2>
+            <div class="card-actions">
+                <div class="results-info">
+                    Showing <span id="showing-count">0</span> of <span id="total-count">0</span> transactions
+                </div>
+                <div class="pagination-controls">
+                    <button class="btn btn-sm btn-outline" id="prev-page" onclick="changePage(-1)" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="page-info">Page <span id="current-page">1</span> of <span id="total-pages">1</span></span>
+                    <button class="btn btn-sm btn-outline" id="next-page" onclick="changePage(1)" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-container">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Description</th>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Account</th>
+                            <th class="amount-col">Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i> Loading transactions...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Transaction Categories -->
+    <div class="content-row">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Spending Categories</h2>
+            </div>
+            <div class="card-body">
+                <div class="categories-chart">
+                    <canvas id="spending-chart" height="300"></canvas>
+                </div>
+                <div id="categories-list">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading categories...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Activity</h2>
+            </div>
+            <div class="card-body">
+                <div id="recent-activity">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading recent activity...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Transaction Details Modal Template -->
+    <script id="transaction-details-template" type="text/template">
+        <div class="transaction-details-modal">
+            <div class="modal-header">
+                <h3>Transaction Details</h3>
+                <span class="badge badge-{{status}}">{{status}}</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="transaction-summary">
+                    <div class="amount-display {{type}}">
+                        {{type_icon}} {{amount_formatted}}
+                    </div>
+                    <div class="description">{{description}}</div>
+                    <div class="reference">Ref: {{reference}}</div>
+                </div>
+                
+                <div class="transaction-details-grid">
+                    <div class="detail-item">
+                        <label>Date & Time</label>
+                        <span>{{datetime}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Account</label>
+                        <span>{{account_number}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Transaction Type</label>
+                        <span>{{transaction_type}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Channel</label>
+                        <span>{{channel}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Balance Before</label>
+                        <span>{{balance_before}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Balance After</label>
+                        <span>{{balance_after}}</span>
+                    </div>
+                    <div class="detail-item full-width">
+                        <label>Narration</label>
+                        <span>{{narration}}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="downloadReceipt('{{reference}}')">
+                    <i class="fas fa-receipt"></i> Download Receipt
+                </button>
+                <button class="btn btn-outline" onclick="disputeTransaction('{{reference}}')">
+                    <i class="fas fa-exclamation-circle"></i> Dispute
+                </button>
+                <button class="btn btn-primary" onclick="closeModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </script>
+</div>

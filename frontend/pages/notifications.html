@@ -1,0 +1,288 @@
+<!-- Notifications Page -->
+<div class="notifications-page">
+    <div class="page-header">
+        <div>
+            <h1>Notifications</h1>
+            <p>Stay updated with your account activities</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="markAllAsRead()">
+                <i class="fas fa-check-double"></i> Mark All as Read
+            </button>
+            <button class="btn btn-outline" onclick="showNotificationSettings()">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </div>
+    </div>
+    
+    <!-- Notification Statistics -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Unread Notifications</div>
+                    <div class="stat-value" id="unread-count">0</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-bell"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Today's Notifications</div>
+                    <div class="stat-value" id="today-count">0</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">This Week</div>
+                    <div class="stat-value" id="week-count">0</div>
+                </div>
+                <div class="stat-icon stat-icon-info">
+                    <i class="fas fa-calendar-week"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content-row">
+        <!-- Notifications List -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Notifications</h2>
+                <div class="card-actions">
+                    <select id="notification-filter" class="form-control">
+                        <option value="all">All Notifications</option>
+                        <option value="unread">Unread</option>
+                        <option value="transactions">Transactions</option>
+                        <option value="security">Security</option>
+                        <option value="system">System</option>
+                        <option value="promotions">Promotions</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="notifications-list">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading notifications...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div class="card-body">
+                <div class="quick-actions-list">
+                    <button class="quick-action-item" onclick="showSecurityAlerts()">
+                        <div class="action-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Security Alerts</h3>
+                            <p>View security-related notifications</p>
+                        </div>
+                    </button>
+                    
+                    <button class="quick-action-item" onclick="showTransactionAlerts()">
+                        <div class="action-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Transaction Alerts</h3>
+                            <p>Monitor your account transactions</p>
+                        </div>
+                    </button>
+                    
+                    <button class="quick-action-item" onclick="showSystemUpdates()">
+                        <div class="action-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>System Updates</h3>
+                            <p>Latest system announcements</p>
+                        </div>
+                    </button>
+                    
+                    <button class="quick-action-item" onclick="showPromotionalOffers()">
+                        <div class="action-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Special Offers</h3>
+                            <p>Exclusive banking offers</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification Preferences -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Notification Preferences</h2>
+        </div>
+        <div class="card-body">
+            <div class="preferences-grid">
+                <div class="preference-category">
+                    <h3>Transaction Notifications</h3>
+                    <div class="preference-options">
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Large Transactions</h4>
+                                <p>Notifications for transactions above ₦100,000</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="large-transactions" class="toggle-input" checked>
+                                <label for="large-transactions" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>All Transactions</h4>
+                                <p>Notifications for all account transactions</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="all-transactions" class="toggle-input">
+                                <label for="all-transactions" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Failed Transactions</h4>
+                                <p>Notifications for failed or declined transactions</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="failed-transactions" class="toggle-input" checked>
+                                <label for="failed-transactions" class="toggle-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preference-category">
+                    <h3>Security Notifications</h3>
+                    <div class="preference-options">
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Login Attempts</h4>
+                                <p>Notifications for login attempts from new devices</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="login-attempts" class="toggle-input" checked>
+                                <label for="login-attempts" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Password Changes</h4>
+                                <p>Notifications when your password is changed</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="password-changes" class="toggle-input" checked>
+                                <label for="password-changes" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Account Updates</h4>
+                                <p>Notifications for account information changes</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="account-updates" class="toggle-input" checked>
+                                <label for="account-updates" class="toggle-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preference-category">
+                    <h3>Communication Preferences</h3>
+                    <div class="preference-options">
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Email Notifications</h4>
+                                <p>Receive notifications via email</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="email-notifications" class="toggle-input" checked>
+                                <label for="email-notifications" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>SMS Notifications</h4>
+                                <p>Receive notifications via SMS</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="sms-notifications" class="toggle-input" checked>
+                                <label for="sms-notifications" class="toggle-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="preference-option">
+                            <div class="option-info">
+                                <h4>Push Notifications</h4>
+                                <p>Receive push notifications in the app</p>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="push-notifications" class="toggle-input" checked>
+                                <label for="push-notifications" class="toggle-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preferences-actions">
+                <button class="btn btn-primary" onclick="saveNotificationPreferences()">
+                    <i class="fas fa-save"></i> Save Preferences
+                </button>
+                <button class="btn btn-outline" onclick="resetNotificationPreferences()">
+                    <i class="fas fa-undo"></i> Reset to Defaults
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification History -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Notification History</h2>
+            <div class="card-actions">
+                <select id="history-period" class="form-control">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="notification-history">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading notification history...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

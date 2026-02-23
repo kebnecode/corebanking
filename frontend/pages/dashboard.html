@@ -1,0 +1,212 @@
+<!-- Dashboard Page -->
+<div class="dashboard-page">
+    <div class="page-header">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, <span id="user-greeting">Customer</span></p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="refreshDashboard()">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Balance</div>
+                    <div class="stat-value" id="total-balance">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+2.5% from last month</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Recent Transactions</div>
+                    <div class="stat-value" id="transaction-count">0</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>12 new transactions</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Active Loans</div>
+                    <div class="stat-value" id="loan-count">0</div>
+                </div>
+                <div class="stat-icon stat-icon-warning">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+            </div>
+            <div class="stat-trend">
+                <span>No active loans</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Investments</div>
+                    <div class="stat-value" id="investment-value">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-info">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+            <div class="stat-trend trend-up">
+                <i class="fas fa-arrow-up"></i>
+                <span>+5.2% returns</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-content">
+        <div class="content-row">
+            <!-- Recent Transactions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Transactions</h2>
+                    <div class="card-actions">
+                        <a href="#/transactions" class="btn btn-sm btn-outline">View All</a>
+                        <button class="btn btn-sm btn-primary" onclick="showFilterModal()">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="recent-transactions">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading transactions...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Quick Actions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="quick-actions-grid">
+                        <button class="quick-action-btn" onclick="navigateTo('/transfers')">
+                            <div class="action-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="action-text">
+                                <h3>Transfer Money</h3>
+                                <p>Send money to other accounts</p>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action-btn" onclick="navigateTo('/payments')">
+                            <div class="action-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="action-text">
+                                <h3>Pay Bills</h3>
+                                <p>Pay utilities and services</p>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action-btn" onclick="navigateTo('/loans')">
+                            <div class="action-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="action-text">
+                                <h3>Apply for Loan</h3>
+                                <p>Get financing for your needs</p>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action-btn" onclick="navigateTo('/investments')">
+                            <div class="action-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="action-text">
+                                <h3>Invest</h3>
+                                <p>Grow your wealth</p>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action-btn" onclick="navigateTo('/cards')">
+                            <div class="action-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="action-text">
+                                <h3>My Cards</h3>
+                                <p>Manage debit/credit cards</p>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action-btn" onclick="showAirtimeModal()">
+                            <div class="action-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="action-text">
+                                <h3>Buy Airtime</h3>
+                                <p>Top up your mobile phone</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-row">
+            <!-- Accounts Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">My Accounts</h2>
+                    <button class="btn btn-sm btn-primary" onclick="showCreateAccountModal()">
+                        <i class="fas fa-plus"></i> New Account
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="accounts-overview">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading accounts...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notifications -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Recent Notifications</h2>
+                    <a href="#/notifications" class="btn btn-sm btn-outline">View All</a>
+                </div>
+                <div class="card-body">
+                    <div id="recent-notifications">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading notifications...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

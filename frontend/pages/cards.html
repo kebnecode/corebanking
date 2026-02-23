@@ -1,0 +1,282 @@
+<!-- Cards Page -->
+<div class="cards-page">
+    <div class="page-header">
+        <div>
+            <h1>My Cards</h1>
+            <p>Manage your debit and credit cards</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" onclick="showCardRequestModal()">
+                <i class="fas fa-credit-card"></i> Request New Card
+            </button>
+        </div>
+    </div>
+    
+    <!-- Cards Statistics -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Cards</div>
+                    <div class="stat-value" id="total-cards">0</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Active Cards</div>
+                    <div class="stat-value" id="active-cards">0</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Blocked Cards</div>
+                    <div class="stat-value" id="blocked-cards">0</div>
+                </div>
+                <div class="stat-icon stat-icon-danger">
+                    <i class="fas fa-ban"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cards List -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">My Cards</h2>
+            <div class="card-actions">
+                <select id="cards-filter" class="form-control">
+                    <option value="all">All Cards</option>
+                    <option value="active">Active</option>
+                    <option value="blocked">Blocked</option>
+                    <option value="expired">Expired</option>
+                </select>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="cards-list">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading your cards...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Card Services -->
+    <div class="content-row">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Card Services</h2>
+            </div>
+            <div class="card-body">
+                <div class="card-services-grid">
+                    <button class="service-option" onclick="showActivateCardModal()">
+                        <div class="service-icon">
+                            <i class="fas fa-power-off"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>Activate Card</h3>
+                            <p>Activate your new card</p>
+                        </div>
+                    </button>
+                    
+                    <button class="service-option" onclick="showBlockCardModal()">
+                        <div class="service-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>Block Card</h3>
+                            <p>Temporarily block your card</p>
+                        </div>
+                    </button>
+                    
+                    <button class="service-option" onclick="showSetLimitModal()">
+                        <div class="service-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>Set Limits</h3>
+                            <p>Set daily transaction limits</p>
+                        </div>
+                    </button>
+                    
+                    <button class="service-option" onclick="showCardStatementModal()">
+                        <div class="service-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>Card Statement</h3>
+                            <p>View transaction history</p>
+                        </div>
+                    </button>
+                    
+                    <button class="service-option" onclick="showPinChangeModal()">
+                        <div class="service-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>Change PIN</h3>
+                            <p>Update your card PIN</p>
+                        </div>
+                    </button>
+                    
+                    <button class="service-option" onclick="showCardReplacementModal()">
+                        <div class="service-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="service-text">
+                            <h3>Replace Card</h3>
+                            <p>Request card replacement</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Card Security</h2>
+            </div>
+            <div class="card-body">
+                <div class="security-features">
+                    <div class="security-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>3D Secure</h3>
+                            <p>Enhanced online transaction security</p>
+                        </div>
+                    </div>
+                    
+                    <div class="security-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Transaction Alerts</h3>
+                            <p>Real-time notifications for all transactions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="security-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Fraud Protection</h3>
+                            <p>Advanced fraud detection and prevention</p>
+                        </div>
+                    </div>
+                    
+                    <div class="security-feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Mobile Control</h3>
+                            <p>Control your card from your mobile device</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Card Types Information -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Available Card Types</h2>
+        </div>
+        <div class="card-body">
+            <div class="card-types-grid">
+                <div class="card-type">
+                    <div class="card-preview">
+                        <div class="card-front">
+                            <div class="card-logo">AfriBank</div>
+                            <div class="card-chip"></div>
+                            <div class="card-number">**** **** **** 1234</div>
+                            <div class="card-name">CARD HOLDER NAME</div>
+                            <div class="card-expiry">12/25</div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Debit Card</h3>
+                        <p>Linked directly to your bank account for immediate transactions</p>
+                        <ul>
+                            <li>Free ATM withdrawals</li>
+                            <li>POS transactions</li>
+                            <li>Online payments</li>
+                            <li>Mobile wallet integration</li>
+                        </ul>
+                        <button class="btn btn-outline" onclick="showCardRequestModal('debit')">
+                            Request Debit Card
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-type">
+                    <div class="card-preview">
+                        <div class="card-front credit-card">
+                            <div class="card-logo">AfriBank</div>
+                            <div class="card-chip"></div>
+                            <div class="card-number">**** **** **** 5678</div>
+                            <div class="card-name">CARD HOLDER NAME</div>
+                            <div class="card-expiry">12/27</div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Credit Card</h3>
+                        <p>Enjoy revolving credit with flexible repayment options</p>
+                        <ul>
+                            <li>Interest-free period</li>
+                            <li>Reward points program</li>
+                            <li>Travel insurance</li>
+                            <li>Purchase protection</li>
+                        </ul>
+                        <button class="btn btn-outline" onclick="showCardRequestModal('credit')">
+                            Request Credit Card
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-type">
+                    <div class="card-preview">
+                        <div class="card-front premium-card">
+                            <div class="card-logo">AfriBank</div>
+                            <div class="card-chip"></div>
+                            <div class="card-number">**** **** **** 9012</div>
+                            <div class="card-name">CARD HOLDER NAME</div>
+                            <div class="card-expiry">12/28</div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Premium Card</h3>
+                        <p>Exclusive benefits and premium services for high-net-worth customers</p>
+                        <ul>
+                            <li>Concierge services</li>
+                            <li>Airport lounge access</li>
+                            <li>Travel discounts</li>
+                            <li>Priority customer service</li>
+                        </ul>
+                        <button class="btn btn-outline" onclick="showCardRequestModal('premium')">
+                            Request Premium Card
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

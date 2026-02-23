@@ -1,0 +1,349 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:stable-alpine
+    container_name: cb_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./:/var/www/corebanking:ro
+    depends_on:
+      - auth-service
+      - customer-service
+      - account-service
+      - transaction-service
+      - payment-service
+    networks:
+      - cb_network
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+    container_name: cb_auth_service
+    environment:
+      - SERVICE_NAME=auth-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_auth
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/auth-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  customer-service:
+    build:
+      context: ./services/customer-service
+    container_name: cb_customer_service
+    environment:
+      - SERVICE_NAME=customer-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_customer
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/customer-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  account-service:
+    build:
+      context: ./services/account-service
+    container_name: cb_account_service
+    environment:
+      - SERVICE_NAME=account-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_account
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/account-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  transaction-service:
+    build:
+      context: ./services/transaction-service
+    container_name: cb_transaction_service
+    environment:
+      - SERVICE_NAME=transaction-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_transaction
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/transaction-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  payment-service:
+    build:
+      context: ./services/payment-service
+    container_name: cb_payment_service
+    environment:
+      - SERVICE_NAME=payment-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_payment
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/payment-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  loan-service:
+    build:
+      context: ./services/loan-service
+    container_name: cb_loan_service
+    environment:
+      - SERVICE_NAME=loan-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_loan
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/loan-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  card-service:
+    build:
+      context: ./services/card-service
+    container_name: cb_card_service
+    environment:
+      - SERVICE_NAME=card-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_card
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/card-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+    container_name: cb_notification_service
+    environment:
+      - SERVICE_NAME=notification-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_notification
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/notification-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  reporting-service:
+    build:
+      context: ./services/reporting-service
+    container_name: cb_reporting_service
+    environment:
+      - SERVICE_NAME=reporting-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_reporting
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/reporting-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  admin-service:
+    build:
+      context: ./services/admin-service
+    container_name: cb_admin_service
+    environment:
+      - SERVICE_NAME=admin-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_admin
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/admin-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  fraud-service:
+    build:
+      context: ./services/fraud-service
+    container_name: cb_fraud_service
+    environment:
+      - SERVICE_NAME=fraud-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_fraud
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/fraud-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  audit-service:
+    build:
+      context: ./services/audit-service
+    container_name: cb_audit_service
+    environment:
+      - SERVICE_NAME=audit-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_audit
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/audit-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  investment-service:
+    build:
+      context: ./services/investment-service
+    container_name: cb_investment_service
+    environment:
+      - SERVICE_NAME=investment-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_investment
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/investment-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  forex-service:
+    build:
+      context: ./services/forex-service
+    container_name: cb_forex_service
+    environment:
+      - SERVICE_NAME=forex-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_forex
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/forex-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  ai-assistant-service:
+    build:
+      context: ./services/ai-assistant-service
+    container_name: cb_ai_assistant_service
+    environment:
+      - SERVICE_NAME=ai-assistant-service
+      - APP_ENV=local
+      - DB_HOST=mysql
+      - DB_DATABASE=corebank_ai_assistant
+      - DB_USERNAME=corebank
+      - DB_PASSWORD=corebank
+      - REDIS_HOST=redis
+    volumes:
+      - ./services/ai-assistant-service:/var/www/service
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - cb_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: cb_mysql
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=corebank_auth
+      - MYSQL_USER=corebank
+      - MYSQL_PASSWORD=corebank
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - cb_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: cb_redis
+    restart: unless-stopped
+    networks:
+      - cb_network
+
+networks:
+  cb_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+

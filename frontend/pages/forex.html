@@ -1,0 +1,224 @@
+<!-- Forex/Currency Exchange Page -->
+<div class="forex-page">
+    <div class="page-header">
+        <div>
+            <h1>Currency Exchange</h1>
+            <p>Exchange currencies at competitive rates</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" onclick="showExchangeModal()">
+                <i class="fas fa-exchange-alt"></i> Exchange Currency
+            </button>
+        </div>
+    </div>
+    
+    <!-- Forex Rates -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Live Exchange Rates</h2>
+            <div class="card-actions">
+                <span class="last-updated">Last updated: <span id="last-updated-time">Just now</span></span>
+                <button class="btn btn-sm btn-outline" onclick="refreshRates()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="rates-table-container">
+                <table class="rates-table">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th>Country</th>
+                            <th>Buy Rate</th>
+                            <th>Sell Rate</th>
+                            <th>Mid Rate</th>
+                            <th>Change</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rates-tbody">
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <i class="fas fa-spinner fa-spin"></i> Loading rates...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Currency Converter -->
+    <div class="content-row">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Currency Converter</h2>
+            </div>
+            <div class="card-body">
+                <div class="converter-container">
+                    <div class="converter-form">
+                        <div class="form-group">
+                            <label class="form-label">Amount</label>
+                            <input type="number" id="convert-amount" class="form-control" value="1000" min="1" step="0.01">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">From</label>
+                                <select id="from-currency" class="form-control">
+                                    <option value="NGN">NGN - Nigerian Naira</option>
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="GHS">GHS - Ghanaian Cedi</option>
+                                    <option value="KES">KES - Kenyan Shilling</option>
+                                    <option value="ZAR">ZAR - South African Rand</option>
+                                </select>
+                            </div>
+                            
+                            <div class="swap-button">
+                                <button class="btn btn-outline" onclick="swapCurrencies()">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">To</label>
+                                <select id="to-currency" class="form-control">
+                                    <option value="USD">USD - US Dollar</option>
+                                    <option value="NGN" selected>NGN - Nigerian Naira</option>
+                                    <option value="EUR">EUR - Euro</option>
+                                    <option value="GBP">GBP - British Pound</option>
+                                    <option value="GHS">GHS - Ghanaian Cedi</option>
+                                    <option value="KES">KES - Kenyan Shilling</option>
+                                    <option value="ZAR">ZAR - South African Rand</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="conversion-result">
+                            <div class="result-amount">
+                                <span id="converted-amount">₦0.00</span>
+                            </div>
+                            <div class="result-rate">
+                                Rate: <span id="exchange-rate">1 USD = 0.00 NGN</span>
+                            </div>
+                            <div class="result-fees">
+                                Fees: <span id="exchange-fees">₦0.00</span>
+                            </div>
+                            <div class="result-total">
+                                You get: <span id="total-amount">₦0.00</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-block" onclick="performExchange()">
+                            <i class="fas fa-exchange-alt"></i> Exchange Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Exchange History -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Exchanges</h2>
+                <button class="btn btn-sm btn-outline" onclick="showExchangeHistory()">
+                    <i class="fas fa-history"></i> View All
+                </button>
+            </div>
+            <div class="card-body">
+                <div id="exchange-history">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading exchange history...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Forex Services -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Forex Services</h2>
+        </div>
+        <div class="card-body">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Travel Money</h3>
+                    <p>Get foreign currency for your international travels at competitive rates</p>
+                    <button class="btn btn-outline" onclick="showTravelMoneyModal()">
+                        Order Now
+                    </button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Business Forex</h3>
+                    <p>Special rates and services for businesses engaged in international trade</p>
+                    <button class="btn btn-outline" onclick="showBusinessForexModal()">
+                        Learn More
+                    </button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Market Analysis</h3>
+                    <p>Access expert analysis and forecasts for major currency pairs</p>
+                    <button class="btn btn-outline" onclick="showMarketAnalysis()">
+                        View Analysis
+                    </button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Rate Alerts</h3>
+                    <p>Set alerts for your preferred currency pairs and get notified of favorable rates</p>
+                    <button class="btn btn-outline" onclick="showRateAlertsModal()">
+                        Set Alerts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Important Information -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Important Information</h2>
+        </div>
+        <div class="card-body">
+            <div class="info-sections">
+                <div class="info-section">
+                    <h3><i class="fas fa-info-circle"></i> Exchange Rates</h3>
+                    <p>Our exchange rates are updated every 15 minutes and are based on interbank market rates. Rates may vary based on transaction amount and market conditions.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-clock"></i> Processing Time</h3>
+                    <p>Online currency exchanges are processed instantly during business hours. Large transactions may require additional verification and processing time.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-shield-alt"></i> Security</h3>
+                    <p>All currency exchanges are secured with multi-factor authentication and comply with regulatory requirements for foreign exchange transactions.</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-file-invoice"></i> Documentation</h3>
+                    <p>For transactions above ₦500,000 equivalent, valid identification and proof of source of funds may be required as per regulatory guidelines.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

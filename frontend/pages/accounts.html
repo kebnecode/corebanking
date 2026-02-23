@@ -1,0 +1,197 @@
+<!-- Accounts Page -->
+<div class="accounts-page">
+    <div class="page-header">
+        <div>
+            <h1>My Accounts</h1>
+            <p>Manage all your bank accounts in one place</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" onclick="showCreateAccountModal()">
+                <i class="fas fa-plus"></i> Create Account
+            </button>
+        </div>
+    </div>
+    
+    <!-- Account Statistics -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Accounts</div>
+                    <div class="stat-value" id="total-accounts">0</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Active Accounts</div>
+                    <div class="stat-value" id="active-accounts">0</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Balance</div>
+                    <div class="stat-value" id="accounts-total-balance">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-info">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Accounts List -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Account List</h2>
+            <div class="card-actions">
+                <div class="search-box">
+                    <input type="text" id="accounts-search" class="form-control" placeholder="Search accounts...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select id="accounts-filter" class="form-control">
+                    <option value="all">All Accounts</option>
+                    <option value="savings">Savings</option>
+                    <option value="current">Current</option>
+                    <option value="fixed">Fixed Deposit</option>
+                </select>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="accounts-list">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading accounts...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Account Types Information -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Available Account Types</h2>
+        </div>
+        <div class="card-body">
+            <div class="account-types-grid">
+                <div class="account-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h3>Savings Account</h3>
+                    <p>Perfect for everyday savings with competitive interest rates</p>
+                    <ul>
+                        <li>Free ATM withdrawals</li>
+                        <li>Mobile banking access</li>
+                        <li>Interest paid monthly</li>
+                        <li>Zero maintenance fee</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showCreateAccountModal('savings')">
+                        Open Savings Account
+                    </button>
+                </div>
+                
+                <div class="account-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Current Account</h3>
+                    <p>Ideal for business transactions and frequent operations</p>
+                    <ul>
+                        <li>Unlimited transactions</li>
+                        <li>Cheque book facility</li>
+                        <li>Overdraft facility</li>
+                        <li>Multi-user access</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showCreateAccountModal('current')">
+                        Open Current Account
+                    </button>
+                </div>
+                
+                <div class="account-type-card">
+                    <div class="type-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Fixed Deposit</h3>
+                    <p>Higher returns for lump-sum investments with fixed tenure</p>
+                    <ul>
+                        <li>Higher interest rates</li>
+                        <li>Flexible tenures</li>
+                        <li>Auto-renewal option</li>
+                        <li>Loan against FD</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="showCreateAccountModal('fixed')">
+                        Open Fixed Deposit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Account Details Modal Template -->
+<script id="account-details-template" type="text/template">
+    <div class="account-details-modal">
+        <div class="account-header">
+            <div class="account-basic-info">
+                <h2>{{account_type}} Account</h2>
+                <p class="account-number">Account #: {{account_number}}</p>
+                <span class="badge badge-{{status}}">{{status}}</span>
+            </div>
+            <div class="account-balance-display">
+                <div class="balance-amount">{{balance_formatted}}</div>
+                <div class="balance-currency">{{currency}}</div>
+            </div>
+        </div>
+        
+        <div class="account-details-grid">
+            <div class="detail-item">
+                <label>Account Name</label>
+                <span>{{account_name}}</span>
+            </div>
+            <div class="detail-item">
+                <label>Account Type</label>
+                <span>{{account_type}}</span>
+            </div>
+            <div class="detail-item">
+                <label>Currency</label>
+                <span>{{currency}}</span>
+            </div>
+            <div class="detail-item">
+                <label>Created Date</label>
+                <span>{{created_at}}</span>
+            </div>
+            <div class="detail-item">
+                <label>Last Transaction</label>
+                <span>{{last_transaction}}</span>
+            </div>
+            <div class="detail-item">
+                <label>Branch</label>
+                <span>{{branch_name}}</span>
+            </div>
+        </div>
+        
+        <div class="account-actions-modal">
+            <button class="btn btn-primary" onclick="showTransferModal('{{id}}')">
+                <i class="fas fa-exchange-alt"></i> Transfer
+            </button>
+            <button class="btn btn-secondary" onclick="showStatementModal('{{id}}')">
+                <i class="fas fa-file-invoice"></i> Statement
+            </button>
+            <button class="btn btn-outline" onclick="showAccountSettingsModal('{{id}}')">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+        </div>
+    </div>
+</script>

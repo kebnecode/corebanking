@@ -1,0 +1,191 @@
+<!-- Investments Page -->
+<div class="investments-page">
+    <div class="page-header">
+        <div>
+            <h1>Investments</h1>
+            <p>Grow your wealth with our investment products</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" onclick="showInvestmentModal()">
+                <i class="fas fa-plus"></i> New Investment
+            </button>
+        </div>
+    </div>
+    
+    <!-- Investment Statistics -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Portfolio Value</div>
+                    <div class="stat-value" id="portfolio-value">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Returns</div>
+                    <div class="stat-value" id="total-returns">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Active Investments</div>
+                    <div class="stat-value" id="active-investments">0</div>
+                </div>
+                <div class="stat-icon stat-icon-info">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content-row">
+        <!-- Investment Portfolio -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">My Portfolio</h2>
+                <div class="card-actions">
+                    <select id="portfolio-filter" class="form-control">
+                        <option value="all">All Investments</option>
+                        <option value="active">Active</option>
+                        <option value="matured">Matured</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="investment-portfolio">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading your investments...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Investment Products -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Investment Products</h2>
+            </div>
+            <div class="card-body">
+                <div id="investment-products">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading investment products...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fixed Deposits -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Fixed Deposit Calculator</h2>
+        </div>
+        <div class="card-body">
+            <div class="fd-calculator">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label class="form-label">Principal Amount</label>
+                        <input type="number" id="fd-principal" class="form-control" value="1000000" min="100000" max="100000000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tenure (Months)</label>
+                        <select id="fd-tenure" class="form-control">
+                            <option value="3">3 Months</option>
+                            <option value="6">6 Months</option>
+                            <option value="9">9 Months</option>
+                            <option value="12" selected>12 Months</option>
+                            <option value="18">18 Months</option>
+                            <option value="24">24 Months</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Interest Rate</label>
+                        <input type="number" id="fd-interest-rate" class="form-control" value="12" min="5" max="20" step="0.5">
+                        <span class="form-text">% per annum</span>
+                    </div>
+                </div>
+                
+                <div class="calculator-results">
+                    <h3>Investment Summary</h3>
+                    <div class="result-item">
+                        <span>Principal:</span>
+                        <span class="amount" id="fd-principal-display">₦1,000,000.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Interest Earned:</span>
+                        <span class="amount" id="fd-interest">₦120,000.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Maturity Amount:</span>
+                        <span class="amount" id="fd-maturity">₦1,120,000.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Monthly Return:</span>
+                        <span class="amount" id="fd-monthly">₦10,000.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Investment Education -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Investment Education</h2>
+        </div>
+        <div class="card-body">
+            <div class="education-grid">
+                <div class="education-card">
+                    <div class="edu-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Getting Started</h3>
+                    <p>Learn the basics of investing and how to get started with your first investment</p>
+                    <button class="btn btn-outline" onclick="showInvestmentGuide('basics')">
+                        Read Guide
+                    </button>
+                </div>
+                
+                <div class="education-card">
+                    <div class="edu-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Investment Strategies</h3>
+                    <p>Discover different investment strategies that match your risk profile and goals</p>
+                    <button class="btn btn-outline" onclick="showInvestmentGuide('strategies')">
+                        Explore Strategies
+                    </button>
+                </div>
+                
+                <div class="education-card">
+                    <div class="edu-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Risk Management</h3>
+                    <p>Understand how to manage risks and protect your investments</p>
+                    <button class="btn btn-outline" onclick="showInvestmentGuide('risk')">
+                        Learn Risk Management
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

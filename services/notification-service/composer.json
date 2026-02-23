@@ -1,0 +1,23 @@
+{
+  "name": "corebank/notification-service",
+  "description": "Notification microservice for Core Banking platform (email/SMS/in-app logs).",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "corebank/shared-kernel": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "CoreBank\\Notification\\": "src/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../shared"
+    }
+  ]
+}
+

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriBank - Leading Digital Banking Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/banking-animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Landing Page Specific Styles */
+        .landing-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .hero-section {
+            padding: 5rem 0;
+            text-align: center;
+            background: var(--off-white);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-hero {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-hero.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .btn-hero.outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .features-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--off-white);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .stats-section {
+            padding: 5rem 0;
+            background: var(--gradient-dark);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-section {
+            padding: 5rem 0;
+            text-align: center;
+            background: var(--off-white);
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-landing {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-column a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-gray);
+            color: var(--light-gray);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="landing-header">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <nav style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                <div class="nav-logo" style="display: flex; align-items: center; gap: 1rem; color: white; font-size: 1.5rem; font-weight: bold;">
+                    <i class="fas fa-building"></i>
+                    <span>AfriBank</span>
+                </div>
+                <div class="nav-menu" style="display: flex; gap: 2rem;">
+                    <a href="#features" style="color: white; text-decoration: none;">Features</a>
+                    <a href="#about" style="color: white; text-decoration: none;">About</a>
+                    <a href="#contact" style="color: white; text-decoration: none;">Contact</a>
+                    <a href="login.html" style="color: white; text-decoration: none;">Sign In</a>
+                    <a href="register.html" class="btn btn-primary btn-sm" style="background: white; color: var(--primary); padding: 0.5rem 1rem; border-radius: var(--radius); text-decoration: none;">Sign Up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h1 class="hero-title">Banking Redefined for Africa</h1>
+            <p class="hero-subtitle">Experience the future of digital banking with our secure, fast, and innovative platform</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn-hero primary">
+                    <i class="fas fa-user-plus"></i> Open Account
+                </a>
+                <a href="#features" class="btn-hero outline">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title">Why Choose AfriBank</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Bank-Level Security</h3>
+                    <p>Military-grade encryption and multi-factor authentication protect your funds and personal information.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Instant Transfers</h3>
+                    <p>Send and receive money instantly within Nigeria and across Africa with our real-time payment system.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Mobile Banking</h3>
+                    <p>Full banking services accessible from your smartphone with our award-winning mobile app.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Investment Tools</h3>
+                    <p>Grow your wealth with our smart investment options and portfolio management tools.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="feature-title">Loans & Credit</h3>
+                    <p>Access instant loans and credit facilities with competitive rates and flexible repayment terms.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <h3 class="feature-title">International</h3>
+                    <p>Send money internationally and access foreign exchange services at competitive rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" style="color: white;">Our Impact</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500K+</div>
+                    <div class="stat-label">Active Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$2.5B+</div>
+                    <div class="stat-label">Transacted Annually</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="cta-title">Ready to Transform Your Banking Experience?</h2>
+            <p class="cta-subtitle">Join thousands of satisfied customers who trust AfriBank with their financial needs.</p>
+            <a href="register.html" class="btn-hero primary" style="margin: 0 auto; display: inline-block;">
+                <i class="fas fa-user-plus"></i> Open Your Account Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-landing">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>AfriBank</h3>
+                    <p>Your trusted partner in digital banking and financial services across Africa.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Savings Accounts</a></li>
+                        <li><a href="#">Checking Accounts</a></li>
+                        <li><a href="#">Loans & Credit</a></li>
+                        <li><a href="#">Investments</a></li>
+                        <li><a href="#">Foreign Exchange</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Live Chat</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 AfriBank. All rights reserved. | Regulated by Central Bank of Nigeria</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div id="live-chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <div id="chat-button" style="width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; box-shadow: var(--shadow-lg);">
+            <i class="fas fa-comments" style="font-size: 1.5rem;"></i>
+        </div>
+        
+        <div id="chat-window" style="display: none; width: 350px; height: 500px; background: white; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); position: absolute; bottom: 70px; right: 0; overflow: hidden; flex-direction: column;">
+            <div style="background: var(--primary); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <h4 style="margin: 0;"><i class="fas fa-headset"></i> AfriBank Support</h4>
+                <button id="close-chat" style="background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem;">&times;</button>
+            </div>
+            <div id="chat-messages" style="flex: 1; padding: 1rem; overflow-y: auto; background: var(--off-white);">
+                <div style="margin-bottom: 1rem; text-align: center; color: var(--gray); font-size: 0.9rem;">
+                    Welcome to AfriBank Support! How can we help you today?
+                </div>
+            </div>
+            <div style="padding: 1rem; border-top: 1px solid var(--lighter-gray); background: white; display: flex; gap: 0.5rem;">
+                <input type="text" id="chat-input" placeholder="Type your message..." style="flex: 1; padding: 0.75rem; border: 1px solid var(--lighter-gray); border-radius: var(--radius-lg); outline: none;">
+                <button id="send-message" style="background: var(--primary); color: white; border: none; border-radius: var(--radius-lg); padding: 0.75rem 1rem; cursor: pointer;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/banking-ui.js"></script>
+    <script>
+        // Live Chat Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatButton = document.getElementById('chat-button');
+            const chatWindow = document.getElementById('chat-window');
+            const closeChat = document.getElementById('close-chat');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendMessage = document.getElementById('send-message');
+            
+            // Toggle chat window
+            chatButton.addEventListener('click', function() {
+                chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Close chat
+            closeChat.addEventListener('click', function() {
+                chatWindow.style.display = 'none';
+            });
+            
+            // Send message
+            sendMessage.addEventListener('click', sendMessageHandler);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessageHandler();
+                }
+            });
+            
+            function sendMessageHandler() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addMessage(message, 'user');
+                    chatInput.value = '';
+                    
+                    // Simulate bot response after delay
+                    setTimeout(() => {
+                        const responses = [
+                            "Thank you for your message. Our support team will assist you shortly.",
+                            "We've received your inquiry. A representative will contact you soon.",
+                            "How else can we help you with your banking needs?",
+                            "For immediate assistance, you can visit our Help Center or speak with an agent."
+                        ];
+                        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                        addMessage(randomResponse, 'bot');
+                    }, 1000);
+                }
+            }
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.style.marginBottom = '1rem';
+                messageDiv.style.padding = '0.75rem';
+                messageDiv.style.borderRadius = 'var(--radius-lg)';
+                
+                if (sender === 'user') {
+                    messageDiv.style.backgroundColor = var('--primary-light');
+                    messageDiv.style.color = 'white';
+                    messageDiv.style.alignSelf = 'flex-end';
+                    messageDiv.style.marginLeft = 'auto';
+                } else {
+                    messageDiv.style.backgroundColor = 'white';
+                    messageDiv.style.border = '1px solid var(--lighter-gray)';
+                    messageDiv.style.alignSelf = 'flex-start';
+                }
+                
+                messageDiv.innerHTML = text;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Add welcome message
+            setTimeout(() => {
+                addMessage("Welcome to AfriBank Support! How can we help you today?", 'bot');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

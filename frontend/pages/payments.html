@@ -1,0 +1,254 @@
+<!-- Payments Page -->
+<div class="payments-page">
+    <div class="page-header">
+        <div>
+            <h1>Bill Payments</h1>
+            <p>Pay your bills and recharge services</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" onclick="showPaymentHistory()">
+                <i class="fas fa-history"></i> Payment History
+            </button>
+        </div>
+    </div>
+    
+    <div class="payments-container">
+        <div class="content-row">
+            <!-- Quick Payments -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Quick Payments</h2>
+                </div>
+                <div class="card-body">
+                    <div class="quick-payments-grid">
+                        <button class="payment-option" onclick="showAirtimeModal()">
+                            <div class="payment-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="payment-text">
+                                <h3>Airtime</h3>
+                                <p>Top up your mobile phone</p>
+                            </div>
+                        </button>
+                        
+                        <button class="payment-option" onclick="showDataModal()">
+                            <div class="payment-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div class="payment-text">
+                                <h3>Data Bundle</h3>
+                                <p>Buy internet data</p>
+                            </div>
+                        </button>
+                        
+                        <button class="payment-option" onclick="showElectricityModal()">
+                            <div class="payment-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="payment-text">
+                                <h3>Electricity</h3>
+                                <p>Pay your electricity bill</p>
+                            </div>
+                        </button>
+                        
+                        <button class="payment-option" onclick="showTVModal()">
+                            <div class="payment-icon">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                            <div class="payment-text">
+                                <h3>TV Subscription</h3>
+                                <p>DSTV, GOtv, Startimes</p>
+                            </div>
+                        </button>
+                        
+                        <button class="payment-option" onclick="showInternetModal()">
+                            <div class="payment-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="payment-text">
+                                <h3>Internet Service</h3>
+                                <p>Pay ISP bills</p>
+                            </div>
+                        </button>
+                        
+                        <button class="payment-option" onclick="showInsuranceModal()">
+                            <div class="payment-icon">
+                                <i class="fas fa-umbrella"></i>
+                            </div>
+                            <div class="payment-text">
+                                <h3>Insurance</h3>
+                                <p>Pay insurance premiums</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bill Payment Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Bill Payment</h2>
+                </div>
+                <div class="card-body">
+                    <form id="bill-payment-form" class="payment-form">
+                        <div class="form-group">
+                            <label class="form-label">Bill Category</label>
+                            <select id="bill-category" class="form-control" required>
+                                <option value="">Select bill category</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Service Provider</label>
+                            <select id="service-provider" class="form-control" required>
+                                <option value="">Select service provider</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Account/Bill Number</label>
+                            <input type="text" id="bill-number" class="form-control" placeholder="Enter account or bill number" required>
+                            <div class="validation-feedback" id="bill-number-validation"></div>
+                        </div>
+                        
+                        <div class="form-group hidden" id="customer-name-group">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" id="customer-name" class="form-control" readonly>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Amount</label>
+                                <input type="number" id="bill-amount" class="form-control" placeholder="0.00" min="0" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Convenience Fee</label>
+                                <div class="fee-display">
+                                    <span id="convenience-fee">₦100.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">From Account</label>
+                            <select id="payment-account" class="form-control" required>
+                                <option value="">Select account</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Transaction PIN</label>
+                            <input type="password" id="payment-pin" class="form-control" placeholder="Enter your 4-digit PIN" required maxlength="4">
+                        </div>
+                        
+                        <div class="payment-summary" id="payment-summary">
+                            <h4>Payment Summary</h4>
+                            <div class="summary-item">
+                                <span>Bill Amount:</span>
+                                <span id="summary-bill-amount">₦0.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Convenience Fee:</span>
+                                <span id="summary-fee">₦100.00</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span>Total:</span>
+                                <span id="summary-total">₦0.00</span>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">
+                            <i class="fas fa-credit-card"></i> Pay Bill
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment History -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Payments</h2>
+                <button class="btn btn-sm btn-outline" onclick="showPaymentHistory()">
+                    <i class="fas fa-history"></i> View All History
+                </button>
+            </div>
+            <div class="card-body">
+                <div id="recent-payments">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading payment history...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Providers -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Supported Service Providers</h2>
+            </div>
+            <div class="card-body">
+                <div class="providers-grid">
+                    <div class="provider-category">
+                        <h3>Telecommunications</h3>
+                        <div class="provider-logos">
+                            <div class="provider-logo">
+                                <img src="/images/mtn.png" alt="MTN">
+                                <span>MTN</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/glo.png" alt="Glo">
+                                <span>Glo</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/airtel.png" alt="Airtel">
+                                <span>Airtel</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/9mobile.png" alt="9mobile">
+                                <span>9mobile</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="provider-category">
+                        <h3>Electricity</h3>
+                        <div class="provider-logos">
+                            <div class="provider-logo">
+                                <img src="/images/ikeja-electric.png" alt="Ikeja Electric">
+                                <span>Ikeja Electric</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/eko-electric.png" alt="Eko Electric">
+                                <span>Eko Electric</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/phed.png" alt="PHED">
+                                <span>PHED</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="provider-category">
+                        <h3>TV Services</h3>
+                        <div class="provider-logos">
+                            <div class="provider-logo">
+                                <img src="/images/dstv.png" alt="DSTV">
+                                <span>DSTV</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/gotv.png" alt="GOtv">
+                                <span>GOtv</span>
+                            </div>
+                            <div class="provider-logo">
+                                <img src="/images/startimes.png" alt="Startimes">
+                                <span>Startimes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+{
+  "name": "corebank/forex-service",
+  "description": "Currency exchange microservice for Core Banking platform.",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "corebank/shared-kernel": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "CoreBank\\Forex\\": "src/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../shared"
+    }
+  ]
+}
+

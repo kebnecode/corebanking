@@ -1,0 +1,193 @@
+<!-- Loans Page -->
+<div class="loans-page">
+    <div class="page-header">
+        <div>
+            <h1>Loans</h1>
+            <p>Access financing for your personal and business needs</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" onclick="showLoanApplicationModal()">
+                <i class="fas fa-file-invoice"></i> Apply for Loan
+            </button>
+        </div>
+    </div>
+    
+    <!-- Loan Statistics -->
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Total Loan Balance</div>
+                    <div class="stat-value" id="total-loan-balance">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Active Loans</div>
+                    <div class="stat-value" id="active-loans-count">0</div>
+                </div>
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-title">Next Payment Due</div>
+                    <div class="stat-value" id="next-payment">₦0.00</div>
+                </div>
+                <div class="stat-icon stat-icon-warning">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content-row">
+        <!-- My Loans -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">My Loans</h2>
+                <div class="card-actions">
+                    <select id="loan-filter" class="form-control">
+                        <option value="all">All Loans</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="loans-list">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading your loans...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loan Products -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Available Loan Products</h2>
+            </div>
+            <div class="card-body">
+                <div id="loan-products">
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading loan products...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loan Application Wizard -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Loan Application Process</h2>
+        </div>
+        <div class="card-body">
+            <div class="application-process">
+                <div class="process-step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Eligibility Check</h3>
+                        <p>Quick check of your eligibility for loan products</p>
+                    </div>
+                </div>
+                
+                <div class="process-step active">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Application Form</h3>
+                        <p>Fill out your loan application details</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Document Upload</h3>
+                        <p>Upload required documents for verification</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Review & Submit</h3>
+                        <p>Review your application and submit for processing</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Approval Decision</h3>
+                        <p>Receive instant decision on your loan application</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loan Calculator -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Loan Calculator</h2>
+        </div>
+        <div class="card-body">
+            <div class="loan-calculator">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label class="form-label">Loan Amount</label>
+                        <input type="range" id="loan-amount-slider" class="form-control" min="50000" max="5000000" step="10000" value="500000">
+                        <input type="number" id="loan-amount" class="form-control" value="500000" min="50000" max="5000000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Loan Tenure (Months)</label>
+                        <input type="range" id="loan-tenure-slider" class="form-control" min="3" max="60" step="1" value="12">
+                        <input type="number" id="loan-tenure" class="form-control" value="12" min="3" max="60">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Interest Rate</label>
+                        <input type="number" id="interest-rate" class="form-control" value="15" min="5" max="30" step="0.5">
+                        <span class="form-text">% per annum</span>
+                    </div>
+                </div>
+                
+                <div class="calculator-results">
+                    <h3>Payment Summary</h3>
+                    <div class="result-item">
+                        <span>Monthly Payment:</span>
+                        <span class="amount" id="monthly-payment">₦0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Interest:</span>
+                        <span class="amount" id="total-interest">₦0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Amount:</span>
+                        <span class="amount" id="total-amount">₦0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Processing Fee:</span>
+                        <span class="amount" id="processing-fee">₦0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

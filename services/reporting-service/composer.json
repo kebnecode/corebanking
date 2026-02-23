@@ -1,0 +1,22 @@
+{
+  "name": "corebank/reporting-service",
+  "description": "Reporting and analytics microservice for Core Banking platform.",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "corebank/shared-kernel": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "CoreBank\\Reporting\\": "src/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../shared"
+    }
+  ]
+}
+

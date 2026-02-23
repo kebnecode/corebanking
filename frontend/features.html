@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - AfriBank Core Banking System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/banking-animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .features-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .features-intro {
+            padding: 4rem 0;
+            background: var(--off-white);
+        }
+        
+        .intro-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .intro-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .intro-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .microservices-section {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .microservices-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .microservice-card {
+            background: var(--off-white);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .microservice-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .microservice-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .microservice-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .tech-stack-section {
+            padding: 4rem 0;
+            background: var(--gradient-dark);
+            color: white;
+        }
+        
+        .tech-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .tech-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .tech-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .security-section {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .security-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .security-card {
+            background: var(--off-white);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+        }
+        
+        .security-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .security-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .performance-section {
+            padding: 4rem 0;
+            background: var(--off-white);
+        }
+        
+        .performance-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        .integrations-section {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .integration-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .integration-card {
+            background: var(--off-white);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            text-align: center;
+        }
+        
+        .integration-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .integration-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section {
+            padding: 4rem 0;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-cta {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        @media (max-width: 768px) {
+            .intro-title {
+                font-size: 2rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="features-header">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <nav style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                <div class="nav-logo" style="display: flex; align-items: center; gap: 1rem; color: white; font-size: 1.5rem; font-weight: bold;">
+                    <i class="fas fa-building"></i>
+                    <span>AfriBank</span>
+                </div>
+                <div class="nav-menu" style="display: flex; gap: 2rem;">
+                    <a href="landing.html" style="color: white; text-decoration: none;">Home</a>
+                    <a href="#microservices" style="color: white; text-decoration: none;">Microservices</a>
+                    <a href="#security" style="color: white; text-decoration: none;">Security</a>
+                    <a href="#performance" style="color: white; text-decoration: none;">Performance</a>
+                    <a href="login.html" style="color: white; text-decoration: none;">Sign In</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Intro Section -->
+    <section class="features-intro">
+        <div class="intro-content">
+            <h1 class="intro-title">Advanced Core Banking Platform</h1>
+            <p class="intro-subtitle">Built on cutting-edge microservices architecture for scalability, security, and reliability. Our platform serves commercial banks, fintechs, and digital banks across Nigeria and Africa.</p>
+        </div>
+    </section>
+
+    <!-- Microservices Architecture Section -->
+    <section class="microservices-section" id="microservices">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" style="text-align: center; font-size: 2.5rem; color: var(--dark); margin-bottom: 3rem;">Microservices Architecture</h2>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--gray); margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Our platform is built on 15 independent microservices that work together to provide a comprehensive banking ecosystem. Each service is independently deployable and scalable.
+            </p>
+            
+            <div class="microservices-grid">
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3 class="microservice-title">Authentication Service</h3>
+                    <p>Handles user authentication, JWT tokens, MFA, and role-based access control across all services.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="microservice-title">Account Service</h3>
+                    <p>Manages customer accounts, account types, balances, and account lifecycle operations.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="microservice-title">Transaction Service</h3>
+                    <p>Processes all financial transactions, maintains transaction history, and ensures ACID compliance.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="microservice-title">Payment Service</h3>
+                    <p>Handles payments, billings, merchant integrations, and third-party payment gateways like Interswitch.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3 class="microservice-title">Loan Service</h3>
+                    <p>Manages loan applications, approvals, disbursements, repayments, and loan portfolio management.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="microservice-title">Card Service</h3>
+                    <p>Issues and manages debit cards, credit cards, virtual cards, and card transaction processing.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="microservice-title">Investment Service</h3>
+                    <p>Provides investment products, portfolio management, and wealth management solutions.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <h3 class="microservice-title">Forex Service</h3>
+                    <p>Handles foreign exchange operations, currency conversions, and international transfer services.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h3 class="microservice-title">Document Service</h3>
+                    <p>Manages KYC documents, contracts, statements, and regulatory compliance documentation.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="microservice-title">Fraud Detection</h3>
+                    <p>Monitors transactions in real-time for fraudulent activities and suspicious behavior patterns.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="microservice-title">Notification Service</h3>
+                    <p>Sends SMS, email, and push notifications for transaction alerts and important updates.</p>
+                </div>
+                
+                <div class="microservice-card">
+                    <div class="microservice-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="microservice-title">Configuration Service</h3>
+                    <p>Centralizes system configurations, business rules, and feature flags across all services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack-section">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" style="text-align: center; font-size: 2.5rem; color: white; margin-bottom: 3rem;">Technology Stack</h2>
+            
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-php"></i>
+                    </div>
+                    <div class="tech-title">PHP 8.1+</div>
+                    <div class="tech-desc" style="font-size: 0.9rem; opacity: 0.8;">Modern PHP with OOP and advanced features</div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="tech-title">MySQL</div>
+                    <div class="tech-desc" style="font-size: 0.9rem; opacity: 0.8;">Relational database for data persistence</div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="tech-title">Redis</div>
+                    <div class="tech-desc" style="font-size: 0.9rem; opacity: 0.8;">In-memory caching and session storage</div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="tech-title">NGINX</div>
+                    <div class="tech-desc" style="font-size: 0.9rem; opacity: 0.8;">High-performance web server and load balancer</div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="tech-title">Docker</div>
+                    <div class="tech-desc" style="font-size: 0.9rem; opacity: 0.8;">Containerization for microservices deployment</div>
+                </div>
+                
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="tech-title">REST APIs</div>
+                    <div class="tech-desc" style="font-size: 0.9rem; opacity: 0.8;">Secure API communication between services</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security-section" id="security">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" style="text-align: center; font-size: 2.5rem; color: var(--dark); margin-bottom: 3rem;">Enterprise Security</h2>
+            
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="security-title">Multi-Factor Authentication</h3>
+                    <p>Protects accounts with multiple layers of authentication including SMS codes, biometrics, and authenticator apps.</p>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="security-title">Military-Grade Encryption</h3>
+                    <p>All data is encrypted using AES-256 encryption both in transit and at rest to ensure maximum security.</p>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="security-title">Role-Based Access Control</h3>
+                    <p>Granular permissions ensure users only access features relevant to their roles and responsibilities.</p>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="security-title">Real-Time Fraud Detection</h3>
+                    <p>AI-powered algorithms monitor transactions for suspicious patterns and potential fraud in real-time.</p>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="security-title">Regulatory Compliance</h3>
+                    <p>Fully compliant with CBN regulations, PCI DSS standards, and other financial industry requirements.</p>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="security-title">Audit Trail</h3>
+                    <p>Comprehensive logging of all user activities and system events for compliance and forensic analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Metrics -->
+    <section class="performance-section" id="performance">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" style="text-align: center; font-size: 2.5rem; color: var(--dark); margin-bottom: 3rem;">Performance Metrics</h2>
+            
+            <div class="performance-grid">
+                <div class="metric-card">
+                    <div class="metric-value">99.9%</div>
+                    <div class="metric-label">Uptime Guarantee</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">&lt;50ms</div>
+                    <div class="metric-label">Average Response Time</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">100K+</div>
+                    <div class="metric-label">Daily Transactions</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations -->
+    <section class="integrations-section">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 class="section-title" style="text-align: center; font-size: 2.5rem; color: var(--dark); margin-bottom: 3rem;">Third-Party Integrations</h2>
+            
+            <div class="integration-grid">
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="integration-title">Interswitch</h3>
+                    <p>Integrated payment gateway for seamless transactions and merchant services.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="integration-title">Mobile Money</h3>
+                    <p>Connectivity with major mobile money providers across Africa.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="integration-title">Bill Payment</h3>
+                    <p>Integration with utility companies for bill payments and airtime top-ups.</p>
+                </div>
+                
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="integration-title">SWIFT</h3>
+                    <p>International transfer capabilities through SWIFT network integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Transform Your Banking Operations?</h2>
+            <p class="cta-subtitle">Join leading financial institutions leveraging our microservices architecture for scalable, secure, and reliable banking solutions.</p>
+            <a href="register.html" class="btn-cta">
+                <i class="fas fa-user-plus"></i> Get Started Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-landing" style="background: var(--dark); color: white; padding: 3rem 0 1rem;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div class="copyright" style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--light-gray); color: var(--light-gray);">
+                <p>&copy; 2024 AfriBank. All rights reserved. | Regulated by Central Bank of Nigeria</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

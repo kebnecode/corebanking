@@ -1,0 +1,22 @@
+{
+  "name": "corebank/ai-assistant-service",
+  "description": "AI assistant microservice for Core Banking platform (stubbed chatbot).",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "corebank/shared-kernel": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "CoreBank\\AiAssistant\\": "src/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../../shared"
+    }
+  ]
+}
+

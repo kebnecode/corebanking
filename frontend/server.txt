@@ -1,0 +1,25 @@
+# Simple HTTP Server for AfriBank Frontend Development
+
+# Python 3 HTTP Server
+# Run from the frontend directory:
+# python -m http.server 3000
+
+# Node.js HTTP Server (using serve package)
+# Install: npm install -g serve
+# Run from the frontend directory:
+# serve -p 3000
+
+# PHP Built-in Server
+# Run from the frontend directory:
+# php -S localhost:3000
+
+# For development, you can also use:
+# Live Server extension in VS Code
+# Web Server for Chrome extension
+# XAMPP/WAMP for local development
+
+# CORS Configuration for Development
+# If running with backend on different port, add to your server:
+# Header set Access-Control-Allow-Origin "*"
+# Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+# Header set Access-Control-Allow-Headers "Content-Type, Authorization"
